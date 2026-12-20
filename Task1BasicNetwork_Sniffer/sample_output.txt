@@ -1,0 +1,89 @@
+sniffer.py - starting
+  source       : sample_capture.pcap (pcap file)
+  filter       : none
+  packet limit : unlimited (Ctrl-C to stop)
+  mode         : normal
+--------------------------------------------------------------
+
+#1  14:32:07  len=42
+  Ethernet   3c:22:fb:1a:2b:3c -> ff:ff:ff:ff:ff:ff   type=0x0806
+  ARP        request   who has 192.168.1.1? tell 192.168.1.23 (3c:22:fb:1a:2b:3c)
+
+#2  14:32:07  len=42
+  Ethernet   e4:8d:8c:11:22:33 -> 3c:22:fb:1a:2b:3c   type=0x0806
+  ARP        reply   who has 192.168.1.23? tell 192.168.1.1 (e4:8d:8c:11:22:33)
+
+#3  14:32:07  len=71
+  Ethernet   3c:22:fb:1a:2b:3c -> e4:8d:8c:11:22:33   type=0x0800
+  IP         192.168.1.23 -> 192.168.1.1   proto=UDP (17) ttl=64 len=57
+  UDP        53412 -> 53   len=37
+  DNS        example.com A  (query)
+
+#4  14:32:07  len=98
+  Ethernet   e4:8d:8c:11:22:33 -> 3c:22:fb:1a:2b:3c   type=0x0800
+  IP         192.168.1.1 -> 192.168.1.23   proto=UDP (17) ttl=64 len=84
+  UDP        53 -> 53412   len=64
+  DNS        example.com A  (response)
+  DNS        rcode=0 answers=1: example.com A 93.184.216.34
+
+#5  14:32:07  len=54
+  Ethernet   3c:22:fb:1a:2b:3c -> e4:8d:8c:11:22:33   type=0x0800
+  IP         192.168.1.23 -> 93.184.216.34   proto=TCP (6) ttl=64 len=40
+  TCP        51234 -> 80   flags=SYN seq=1000 ack=0 win=64240
+
+#6  14:32:07  len=54
+  Ethernet   e4:8d:8c:11:22:33 -> 3c:22:fb:1a:2b:3c   type=0x0800
+  IP         93.184.216.34 -> 192.168.1.23   proto=TCP (6) ttl=64 len=40
+  TCP        80 -> 51234   flags=SYN,ACK seq=5000 ack=1001 win=65535
+
+#7  14:32:07  len=54
+  Ethernet   3c:22:fb:1a:2b:3c -> e4:8d:8c:11:22:33   type=0x0800
+  IP         192.168.1.23 -> 93.184.216.34   proto=TCP (6) ttl=64 len=40
+  TCP        51234 -> 80   flags=ACK seq=1001 ack=5001 win=64240
+
+#8  14:32:07  len=189
+  Ethernet   3c:22:fb:1a:2b:3c -> e4:8d:8c:11:22:33   type=0x0800
+  IP         192.168.1.23 -> 93.184.216.34   proto=TCP (6) ttl=64 len=175
+  TCP        51234 -> 80   flags=PSH,ACK seq=1001 ack=5001 win=64240
+  HTTP       GET /index.html HTTP/1.1 Host: example.com User-Agent: Mozilla/5.0 (X11; Linux x86_64) Accept: text/html Connection: kee...
+
+#9  14:32:07  len=220
+  Ethernet   e4:8d:8c:11:22:33 -> 3c:22:fb:1a:2b:3c   type=0x0800
+  IP         93.184.216.34 -> 192.168.1.23   proto=TCP (6) ttl=64 len=206
+  TCP        80 -> 51234   flags=PSH,ACK seq=5001 ack=1136 win=65535
+  HTTP       HTTP/1.1 200 OK Date: Thu, 17 Dec 2026 12:32:07 GMT Server: ECS (dcb/7F5B) Content-Type: text/html; charset=UTF-8 Conten...
+
+#10  14:32:07  len=54
+  Ethernet   3c:22:fb:1a:2b:3c -> e4:8d:8c:11:22:33   type=0x0800
+  IP         192.168.1.23 -> 93.184.216.34   proto=TCP (6) ttl=64 len=40
+  TCP        51234 -> 80   flags=FIN,ACK seq=1136 ack=5167 win=64240
+
+#11  14:32:07  len=74
+  Ethernet   3c:22:fb:1a:2b:3c -> e4:8d:8c:11:22:33   type=0x0800
+  IP         192.168.1.23 -> 8.8.8.8   proto=ICMP (1) ttl=64 len=60
+  ICMP       echo request (type=8 code=0)
+  payload    abcdefghijklmnopqrstuvwabcdefghi
+
+#12  14:32:07  len=74
+  Ethernet   e4:8d:8c:11:22:33 -> 3c:22:fb:1a:2b:3c   type=0x0800
+  IP         8.8.8.8 -> 192.168.1.23   proto=ICMP (1) ttl=115 len=60
+  ICMP       echo reply (type=0 code=0)
+  payload    abcdefghijklmnopqrstuvwabcdefghi
+
+#13  14:32:07  len=82
+  Ethernet   3c:22:fb:1a:2b:3c -> e4:8d:8c:11:22:33   type=0x0800
+  IP         192.168.1.23 -> 142.250.200.46   proto=UDP (17) ttl=64 len=68
+  UDP        52891 -> 443   len=48
+
+--------------------------------------------------------------
+Capture summary
+--------------------------------------------------------------
+  packets captured : 13
+  bytes            : 1108
+  duration         : 0.0 s
+  per protocol     :
+    TCP        6
+    UDP        3
+    ARP        2
+    ICMP       2
+--------------------------------------------------------------
